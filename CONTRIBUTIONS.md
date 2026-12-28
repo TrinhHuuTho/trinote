@@ -92,7 +92,7 @@ Vulkan is now the fastest option even on NVIDIA hardware, so a single Vulkan bui
 
 - Renamed the app, package and binary (`trinote`), with a new icon and an About page that credits Meetily (`9517e37`, `33d71b6`).
 - Own identifier `com.trinhhuutho.trinote`, so TriNote never shares a database, settings or a single-instance lock with an installed Meetily.
-- The Parakeet v3 model downloads from HuggingFace, pinned to a commit whose files match the upstream server byte for byte (`224371c`). The fork depends on no upstream infrastructure.
+- The Parakeet v3 model downloads from HuggingFace, pinned to a commit whose files match the upstream server byte for byte (`224371c`). In 1.0.1 those commits disappeared when the ONNX conversions were re-exported, so Parakeet v2 and v3 now download from Hugging Face buckets kept by Meetily's maintainers, which serve the same files. This is the fork's only dependency on upstream infrastructure.
 
 ## How the numbers were measured
 
