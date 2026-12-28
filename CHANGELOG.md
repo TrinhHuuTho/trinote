@@ -4,6 +4,14 @@ All notable changes to TriNote are listed here. The format follows [Keep a Chang
 
 TriNote is a fork of [Meetily](https://github.com/Zackriya-Solutions/meeting-minutes) 0.4.1. The 1.0.0 entry lists the differences from that release.
 
+## [1.0.1] - 2026-12-28
+
+### Fixed
+
+- **Parakeet models download again.** The Hugging Face commits that 1.0.0 downloaded Parakeet v2 and v3 from were removed when the ONNX conversions were re-exported, so downloads failed with a 404. They now come from Hugging Face buckets kept by Meetily's maintainers, which serve the same files byte for byte. Models you already downloaded keep working.
+- Continuous speech, or a voice in the background, no longer keeps one speech segment open for minutes. Live segments are cut at 20 seconds, at the quietest point near the end. Transcripts appear during long monologues, each segment gets its own language, and Parakeet's memory use stays bounded (a 5-minute segment needed about 3 GB). With crosstalk the longest segment dropped from 324 s to 20 s.
+- Audio devices are checked every 5 seconds instead of every 2. On Linux each check opens every ALSA device, which filled the log with dmix/dsnoop errors and leaked about 15 MB per hour.
+
 ## [1.0.0] - 2026-10-16
 
 ### Added
@@ -43,4 +51,5 @@ TriNote is a fork of [Meetily](https://github.com/Zackriya-Solutions/meeting-min
 - About 43,000 lines of unused code: dead Tauri commands, unused components and npm dependencies, an unused FFmpeg mixer and placeholder modules.
 - Meetily PRO promotions and links to upstream services.
 
+[1.0.1]: https://github.com/TrinhHuuTho/trinote/releases/tag/v1.0.1
 [1.0.0]: https://github.com/TrinhHuuTho/trinote/releases/tag/v1.0.0
