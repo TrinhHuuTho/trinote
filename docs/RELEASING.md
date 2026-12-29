@@ -13,6 +13,8 @@ Started by hand (Actions → Release (Linux) → Run workflow), the release work
 
 The release build does not tune native code for the CI machine. `.github/force-portable-ggml.cmake` turns off `GGML_NATIVE` for whisper.cpp, and `.github/verify-portable-ggml.cjs` fails the job if whisper.cpp was built with `GGML_NATIVE` or AVX-512. The packages need an x86-64 CPU with AVX2.
 
+Both workflows pin Rust 1.99.1. Rust 1.100 moved build-script output one directory deeper, which tauri-build 2.6.1 and ort-sys 2.0.0-rc.10 do not expect, and the portability check then finds no Whisper build to check. Move to stable Rust after upgrading to tauri-build 2.7 or newer and ort 2.0.0-rc.14 or newer.
+
 ## Steps
 
 1. **Version.** Set the new version in all three places:
